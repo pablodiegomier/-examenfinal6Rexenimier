@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitio Web Profesional</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .gradient-bg-alt {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    
+    .nav-link:hover {
+      background-color: rgba(102, 126, 234, 0.1);
+      color: #667eea !important;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: #667eea;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+      left: 0;
+    }
+    
+    .section {
+      min-height: 100%;
+      padding: 100px 0;
+    }
+    
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+    
+    .whatsapp-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+    
+    .blog-card {
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+    
+    .blog-card:hover .blog-image {
+      transform: scale(1.1);
+    }
+    
+    .blog-image {
+      transition: transform 0.4s ease;
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .floating-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .service-icon {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stats-counter {
+      font-size: 3rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .mobile-menu {
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .desktop-menu { display: none; }
+      .mobile-menu { display: block; }
+      .mobile-menu-items {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      .mobile-menu-items.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app"><!-- Navigation -->
+   <nav class="fixed top-0 w-full z-50 shadow-lg backdrop-blur-md" style="background-color: rgba(255, 255, 255, 0.95);">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+     <div class="flex justify-between items-center">
+      <h1 id="site-title" class="text-2xl font-bold" style="color: #1f2937;">La Importancia de la Educación</h1><!-- Desktop Menu -->
+      <div class="desktop-menu flex space-x-2"><a class="nav-link font-medium" style="color: #4b5563;" onclick="scrollToSection('inicio')">Inicio</a> <a class="nav-link font-medium" style="color: #4b5563;" onclick="scrollToSection('nosotros')">Nosotros</a> <a class="nav-link font-medium" style="color: #4b5563;" onclick="scrollToSection('contacto')">Contacto</a> <a class="nav-link font-medium" style="color: #4b5563;" onclick="scrollToSection('blog')">Blog</a>
+      </div><!-- Mobile Menu Button --> <button class="mobile-menu" onclick="toggleMobileMenu()" style="color: #4b5563;">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+       </svg></button>
+     </div><!-- Mobile Menu Items -->
+     <div id="mobile-menu-items" class="mobile-menu-items">
+      <div class="py-2"><a class="block px-4 py-2 font-medium" style="color: #4b5563;" onclick="scrollToSection('inicio'); toggleMobileMenu()">Inicio</a> <a class="block px-4 py-2 font-medium" style="color: #4b5563;" onclick="scrollToSection('nosotros'); toggleMobileMenu()">Nosotros</a> <a class="block px-4 py-2 font-medium" style="color: #4b5563;" onclick="scrollToSection('contacto'); toggleMobileMenu()">Contacto</a> <a class="block px-4 py-2 font-medium" style="color: #4b5563;" onclick="scrollToSection('blog'); toggleMobileMenu()">Blog</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Inicio Section -->
+   <section id="inicio" class="section gradient-bg text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <div class="floating-animation absolute top-20 left-10 text-6xl">
+      💡
+     </div>
+     <div class="floating-animation absolute top-40 right-20 text-4xl" style="animation-delay: -2s;">
+      🚀
+     </div>
+     <div class="floating-animation absolute bottom-20 left-1/4 text-5xl" style="animation-delay: -4s;">
+      ⭐
+     </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+     <h1 id="hero-title" class="text-7xl font-bold mb-6 fade-in">Transformamos Ideas en Realidad Digital</h1>
+     <p id="hero-subtitle" class="text-2xl opacity-90 mb-8 fade-in">Creamos experiencias digitales excepcionales que impulsan tu negocio hacia el futuro</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in"><button id="hero-cta" onclick="scrollToSection('nosotros')" class="px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105" style="background-color: #ffffff; color: #667eea;"> Descubre Más </button> <button onclick="scrollToSection('contacto')" class="px-8 py-4 text-lg font-semibold rounded-full border-2 border-white text-white transition-all duration-300 hover:bg-white hover:text-purple-600"> Contáctanos </button>
+     </div><!-- Stats Section -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 fade-in">
+      <div class="text-center">
+       <div class="stats-counter text-white">
+        500+
+       </div>
+       <p class="text-lg opacity-90">Proyectos</p>
+      </div>
+      <div class="text-center">
+       <div class="stats-counter text-white">
+        98%
+       </div>
+       <p class="text-lg opacity-90">Satisfacción</p>
+      </div>
+      <div class="text-center">
+       <div class="stats-counter text-white">
+        24/7
+       </div>
+       <p class="text-lg opacity-90">Soporte</p>
+      </div>
+      <div class="text-center">
+       <div class="stats-counter text-white">
+        5+
+       </div>
+       <p class="text-lg opacity-90">Años</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Nosotros Section -->
+   <section id="nosotros" class="section" style="background-color: #f9fafb;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in">
+      <h2 id="about-title" class="text-5xl font-bold mb-6" style="color: #1f2937;">Sobre Nosotros</h2>
+      <p id="about-description" class="text-xl max-w-4xl mx-auto" style="color: #4b5563;">Somos un equipo apasionado de innovadores digitales con más de 5 años de experiencia. Nos especializamos en crear soluciones tecnológicas que transforman negocios y conectan personas.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="card bg-white rounded-2xl p-8 text-center shadow-lg fade-in">
+       <div class="text-6xl mb-6">
+        🎯
+       </div>
+       <h3 class="text-2xl font-bold mb-4" style="color: #1f2937;">Misión</h3>
+       <p id="mission-text" style="color: #4b5563;">Democratizar la tecnología proporcionando soluciones innovadoras y accesibles que impulsen el crecimiento de nuestros clientes.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-8 text-center shadow-lg fade-in" style="animation-delay: 0.2s;">
+       <div class="text-6xl mb-6">
+        👁️
+       </div>
+       <h3 class="text-2xl font-bold mb-4" style="color: #1f2937;">Visión</h3>
+       <p id="vision-text" style="color: #4b5563;">Ser la empresa líder en transformación digital, reconocida por nuestra innovación, calidad y compromiso con la excelencia.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-8 text-center shadow-lg fade-in" style="animation-delay: 0.4s;">
+       <div class="text-6xl mb-6">
+        ⭐
+       </div>
+       <h3 class="text-2xl font-bold mb-4" style="color: #1f2937;">Valores</h3>
+       <p id="values-text" style="color: #4b5563;">Integridad, innovación, colaboración y excelencia. Creemos en el poder de la tecnología para crear un mundo mejor.</p>
+      </div>
+     </div><!-- Team Section -->
+     <div class="text-center">
+      <h3 class="text-3xl font-bold mb-8" style="color: #1f2937;">Nuestro Equipo</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+       <div class="card bg-white rounded-xl p-6 shadow-lg">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 gradient-bg flex items-center justify-center text-3xl text-white">
+         👨‍💻
+        </div>
+        <h4 class="font-bold" style="color: #1f2937;">Desarrolladores</h4>
+        <p class="text-sm" style="color: #4b5563;">Expertos en tecnología</p>
+       </div>
+       <div class="card bg-white rounded-xl p-6 shadow-lg">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 gradient-bg flex items-center justify-center text-3xl text-white">
+         🎨
+        </div>
+        <h4 class="font-bold" style="color: #1f2937;">Diseñadores</h4>
+        <p class="text-sm" style="color: #4b5563;">Creativos visuales</p>
+       </div>
+       <div class="card bg-white rounded-xl p-6 shadow-lg">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 gradient-bg flex items-center justify-center text-3xl text-white">
+         📊
+        </div>
+        <h4 class="font-bold" style="color: #1f2937;">Analistas</h4>
+        <p class="text-sm" style="color: #4b5563;">Estrategas de datos</p>
+       </div>
+       <div class="card bg-white rounded-xl p-6 shadow-lg">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 gradient-bg flex items-center justify-center text-3xl text-white">
+         🤝
+        </div>
+        <h4 class="font-bold" style="color: #1f2937;">Consultores</h4>
+        <p class="text-sm" style="color: #4b5563;">Asesores expertos</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contacto Section -->
+   <section id="contacto" class="section gradient-bg-alt text-white">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in">
+      <h2 id="contact-title" class="text-5xl font-bold mb-6">¡Hablemos de tu Proyecto!</h2>
+      <p id="contact-subtitle" class="text-xl opacity-90">Estamos listos para convertir tus ideas en realidad digital</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12"><!-- Contact Form -->
+      <div class="card bg-white/10 backdrop-blur-md rounded-2xl p-8 fade-in">
+       <h3 class="text-2xl font-bold mb-6">Envíanos un Mensaje</h3>
+       <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div><label for="name" class="block text-sm font-medium mb-2">Nombre</label> <input type="text" id="name" name="name" required class="form-input w-full px-4 py-3 border border-white/20 rounded-lg bg-white/10 text-white placeholder-white/70">
+         </div>
+         <div><label for="phone" class="block text-sm font-medium mb-2">Teléfono</label> <input type="tel" id="phone" name="phone" class="form-input w-full px-4 py-3 border border-white/20 rounded-lg bg-white/10 text-white placeholder-white/70">
+         </div>
+        </div>
+        <div><label for="email" class="block text-sm font-medium mb-2">Email</label> <input type="email" id="email" name="email" required class="form-input w-full px-4 py-3 border border-white/20 rounded-lg bg-white/10 text-white placeholder-white/70">
+        </div>
+        <div><label for="service" class="block text-sm font-medium mb-2">Servicio de Interés</label> <select id="service" name="service" class="form-input w-full px-4 py-3 border border-white/20 rounded-lg bg-white/10 text-white"> <option value="">Selecciona un servicio</option> <option value="web">Desarrollo Web</option> <option value="mobile">Apps Móviles</option> <option value="cloud">Soluciones Cloud</option> <option value="consulting">Consultoría</option> </select>
+        </div>
+        <div><label for="message" class="block text-sm font-medium mb-2">Mensaje</label> <textarea id="message" name="message" rows="4" required class="form-input w-full px-4 py-3 border border-white/20 rounded-lg bg-white/10 text-white placeholder-white/70 resize-none"></textarea>
+        </div><button type="submit" class="w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105" style="background-color: #ffffff; color: #f5576c;"> Enviar Mensaje 🚀 </button>
+       </form>
+      </div><!-- Contact Info -->
+      <div class="space-y-6 fade-in" style="animation-delay: 0.2s;">
+       <div class="card bg-white/10 backdrop-blur-md rounded-2xl p-6">
+        <div class="flex items-center mb-4">
+         <div class="text-3xl mr-4">
+          📧
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold">Email</h4>
+          <p id="email-contact" class="opacity-90">contacto@innovaciondigital.com</p>
+         </div>
+        </div>
+       </div>
+       <div class="card bg-white/10 backdrop-blur-md rounded-2xl p-6">
+        <div class="flex items-center mb-4">
+         <div class="text-3xl mr-4">
+          📍
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold">Ubicación</h4>
+          <p id="location-text" class="opacity-90">Ciudad de México, México</p>
+         </div>
+        </div>
+       </div><!-- WhatsApp Contact -->
+       <div class="card bg-white/10 backdrop-blur-md rounded-2xl p-6">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="text-3xl mr-4">
+           💬
+          </div>
+          <div>
+           <h4 class="text-lg font-semibold">WhatsApp</h4>
+           <p class="opacity-90">+52 72137416</p>
+          </div>
+         </div><a href="https://wa.me/5272137416?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20sus%20servicios%20digitales" target="_blank" rel="noopener noreferrer" class="whatsapp-btn text-white px-6 py-3 rounded-full font-semibold flex items-center space-x-2"> <span>📱</span> <span id="whatsapp-text">Chatear Ahora</span> </a>
+        </div>
+       </div><!-- Social Media -->
+       <div class="card bg-white/10 backdrop-blur-md rounded-2xl p-6">
+        <h4 class="text-lg font-semibold mb-4">Síguenos</h4>
+        <div class="flex space-x-4"><a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-2xl hover:bg-white/30 transition-all">📘</a> <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-2xl hover:bg-white/30 transition-all">📷</a> <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-2xl hover:bg-white/30 transition-all">🐦</a> <a href="#" class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-2xl hover:bg-white/30 transition-all">💼</a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Blog Section -->
+   <section id="blog" class="section" style="background-color: #f9fafb;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16 fade-in">
+      <h2 id="blog-title" class="text-5xl font-bold mb-6" style="color: #1f2937;">Blog &amp; Noticias</h2>
+      <p id="blog-subtitle" class="text-xl" style="color: #4b5563;">Mantente al día con las últimas tendencias tecnológicas y nuestros proyectos</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <article class="blog-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+       <div class="blog-image h-48 bg-gradient-to-br from-blue-400 to-purple-500 relative">
+        <div class="absolute inset-0 flex items-center justify-center text-6xl text-white">
+         🚀
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center mb-3"><span class="text-sm px-3 py-1 rounded-full" style="background-color: #e0e7ff; color: #667eea;">Tecnología</span> <span class="text-sm ml-auto" style="color: #9ca3af;">15 Mar 2024</span>
+        </div>
+        <h3 id="blog1-title" class="text-xl font-bold mb-3" style="color: #1f2937;">El Futuro del Desarrollo Web</h3>
+        <p id="blog1-desc" class="mb-4" style="color: #4b5563;">Descubre las tecnologías emergentes que están revolucionando la forma en que creamos experiencias web.</p><a href="#" class="font-semibold flex items-center" style="color: #667eea;"> Leer más 
+         <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+         </svg></a>
+       </div>
+      </article>
+      <article class="blog-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in" style="animation-delay: 0.2s;">
+       <div class="blog-image h-48 bg-gradient-to-br from-green-400 to-blue-500 relative">
+        <div class="absolute inset-0 flex items-center justify-center text-6xl text-white">
+         📱
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center mb-3"><span class="text-sm px-3 py-1 rounded-full" style="background-color: #d1fae5; color: #059669;">Móvil</span> <span class="text-sm ml-auto" style="color: #9ca3af;">12 Mar 2024</span>
+        </div>
+        <h3 id="blog2-title" class="text-xl font-bold mb-3" style="color: #1f2937;">Apps Móviles en 2024</h3>
+        <p id="blog2-desc" class="mb-4" style="color: #4b5563;">Las mejores prácticas para crear aplicaciones móviles que los usuarios aman y usan diariamente.</p><a href="#" class="font-semibold flex items-center" style="color: #667eea;"> Leer más 
+         <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+         </svg></a>
+       </div>
+      </article>
+      <article class="blog-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in" style="animation-delay: 0.4s;">
+       <div class="blog-image h-48 bg-gradient-to-br from-purple-400 to-pink-500 relative">
+        <div class="absolute inset-0 flex items-center justify-center text-6xl text-white">
+         ☁️
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center mb-3"><span class="text-sm px-3 py-1 rounded-full" style="background-color: #fce7f3; color: #be185d;">Cloud</span> <span class="text-sm ml-auto" style="color: #9ca3af;">10 Mar 2024</span>
+        </div>
+        <h3 id="blog3-title" class="text-xl font-bold mb-3" style="color: #1f2937;">Migración a la Nube</h3>
+        <p id="blog3-desc" class="mb-4" style="color: #4b5563;">Guía completa para migrar tu infraestructura a la nube de forma segura y eficiente.</p><a href="#" class="font-semibold flex items-center" style="color: #667eea;"> Leer más 
+         <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+         </svg></a>
+       </div>
+      </article>
+     </div><!-- Newsletter -->
+     <div class="mt-16 text-center">
+      <div class="card bg-white rounded-2xl p-8 shadow-lg max-w-2xl mx-auto">
+       <h3 class="text-2xl font-bold mb-4" style="color: #1f2937;">📧 Suscríbete a nuestro Newsletter</h3>
+       <p class="mb-6" style="color: #4b5563;">Recibe las últimas noticias y tendencias tecnológicas directamente en tu inbox</p>
+       <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-4"><input type="email" placeholder="tu@email.com" required class="form-input flex-1 px-4 py-3 border border-gray-300 rounded-lg" style="background-color: #f9fafb;"> <button type="submit" class="px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg" style="background-color: #667eea; color: white;"> Suscribirse </button>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-16 px-6" style="background-color: #1f2937; color: #9ca3af;">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <h3 class="text-xl font-bold mb-4 text-white">La Importancia de la Educación</h3>
+       <p class="mb-4">Transformamos ideas en experiencias digitales extraordinarias.</p>
+       <div class="flex space-x-4"><a href="#" class="text-2xl hover:text-white transition-colors">📘</a> <a href="#" class="text-2xl hover:text-white transition-colors">📷</a> <a href="#" class="text-2xl hover:text-white transition-colors">🐦</a> <a href="#" class="text-2xl hover:text-white transition-colors">💼</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-white">Navegación</h4>
+       <ul class="space-y-2">
+        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+        <li><a href="#nosotros" class="hover:text-white transition-colors">Nosotros</a></li>
+        <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+        <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-white">Empresa</h4>
+       <ul class="space-y-2">
+        <li><a href="#nosotros" class="hover:text-white transition-colors">Sobre Nosotros</a></li>
+        <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Carreras</a></li>
+        <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-white">Contacto</h4>
+       <ul class="space-y-2">
+        <li>📧 contacto@innovaciondigital.com</li>
+        <li>📱 +52 72137416</li>
+        <li>📍 Ciudad de México, México</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-gray-700 pt-8 text-center">
+      <p>© 2024 La Importancia de la Educación. Todos los derechos reservados. | Política de Privacidad | Términos de Servicio</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#667eea",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_action_color: "#667eea",
+      secondary_text_color: "#4b5563",
+      font_family: "system-ui, -apple-system, sans-serif",
+      font_size: 16,
+      site_title: "La Importancia de la Educación",
+      hero_title: "Transformamos Ideas en Realidad Digital",
+      hero_subtitle: "Creamos experiencias digitales excepcionales que impulsan tu negocio hacia el futuro",
+      hero_cta: "Descubre Más",
+      about_title: "Sobre Nosotros",
+      about_description: "Somos un equipo apasionado de innovadores digitales con más de 5 años de experiencia. Nos especializamos en crear soluciones tecnológicas que transforman negocios y conectan personas.",
+      mission_text: "Democratizar la tecnología proporcionando soluciones innovadoras y accesibles que impulsen el crecimiento de nuestros clientes.",
+      vision_text: "Ser la empresa líder en transformación digital, reconocida por nuestra innovación, calidad y compromiso con la excelencia.",
+      values_text: "Integridad, innovación, colaboración y excelencia. Creemos en el poder de la tecnología para crear un mundo mejor.",
+      services_title: "Nuestros Servicios",
+      service1_title: "Desarrollo Web",
+      service1_desc: "Creamos sitios web modernos, responsivos y optimizados que convierten visitantes en clientes.",
+      service2_title: "Apps Móviles",
+      service2_desc: "Desarrollamos aplicaciones móviles nativas e híbridas para iOS y Android con la mejor experiencia de usuario.",
+      service3_title: "Soluciones Cloud",
+      service3_desc: "Migramos y optimizamos tu infraestructura en la nube para mayor escalabilidad y eficiencia.",
+      contact_title: "¡Hablemos de tu Proyecto!",
+      contact_subtitle: "Estamos listos para convertir tus ideas en realidad digital",
+      whatsapp_text: "Chatear Ahora",
+      email_contact: "contacto@innovaciondigital.com",
+      location_text: "Ciudad de México, México",
+      blog_title: "Blog & Noticias",
+      blog_subtitle: "Mantente al día con las últimas tendencias tecnológicas y nuestros proyectos",
+      blog1_title: "El Futuro del Desarrollo Web",
+      blog1_desc: "Descubre las tecnologías emergentes que están revolucionando la forma en que creamos experiencias web.",
+      blog2_title: "Apps Móviles en 2024",
+      blog2_desc: "Las mejores prácticas para crear aplicaciones móviles que los usuarios aman y usan diariamente.",
+      blog3_title: "Migración a la Nube",
+      blog3_desc: "Guía completa para migrar tu infraestructura a la nube de forma segura y eficiente."
+    };
+
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu-items');
+      menu.classList.toggle('active');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const button = event.target.querySelector('button[type="submit"]');
+      const originalText = button.textContent;
+      
+      button.textContent = '¡Enviando...';
+      button.disabled = true;
+      
+      setTimeout(() => {
+        button.textContent = '¡Mensaje Enviado! ✅';
+        button.style.backgroundColor = '#10b981';
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.backgroundColor = '#ffffff';
+          button.disabled = false;
+          event.target.reset();
+        }, 3000);
+      }, 1500);
+    }
+
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const button = event.target.querySelector('button[type="submit"]');
+      const originalText = button.textContent;
+      
+      button.textContent = 'Suscribiendo...';
+      button.disabled = true;
+      
+      setTimeout(() => {
+        button.textContent = '¡Suscrito! ✅';
+        button.style.backgroundColor = '#10b981';
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.backgroundColor = '#667eea';
+          button.disabled = false;
+          event.target.reset();
+        }, 3000);
+      }, 1500);
+    }
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach(el => observer.observe(el));
+    });
+
+    async function onConfigChange(config) {
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      
+      // Update colors
+      const gradientBg = document.querySelector('.gradient-bg');
+      gradientBg.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, #764ba2 100%)`;
+      
+      // Update text content
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('hero-cta').textContent = config.hero_cta || defaultConfig.hero_cta;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+      document.getElementById('mission-text').textContent = config.mission_text || defaultConfig.mission_text;
+      document.getElementById('vision-text').textContent = config.vision_text || defaultConfig.vision_text;
+      document.getElementById('values-text').textContent = config.values_text || defaultConfig.values_text;
+      document.getElementById('services-title').textContent = config.services_title || defaultConfig.services_title;
+      document.getElementById('service1-title').textContent = config.service1_title || defaultConfig.service1_title;
+      document.getElementById('service1-desc').textContent = config.service1_desc || defaultConfig.service1_desc;
+      document.getElementById('service2-title').textContent = config.service2_title || defaultConfig.service2_title;
+      document.getElementById('service2-desc').textContent = config.service2_desc || defaultConfig.service2_desc;
+      document.getElementById('service3-title').textContent = config.service3_title || defaultConfig.service3_title;
+      document.getElementById('service3-desc').textContent = config.service3_desc || defaultConfig.service3_desc;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+      document.getElementById('contact-subtitle').textContent = config.contact_subtitle || defaultConfig.contact_subtitle;
+      document.getElementById('whatsapp-text').textContent = config.whatsapp_text || defaultConfig.whatsapp_text;
+      document.getElementById('email-contact').textContent = config.email_contact || defaultConfig.email_contact;
+      document.getElementById('location-text').textContent = config.location_text || defaultConfig.location_text;
+      document.getElementById('blog-title').textContent = config.blog_title || defaultConfig.blog_title;
+      document.getElementById('blog-subtitle').textContent = config.blog_subtitle || defaultConfig.blog_subtitle;
+      document.getElementById('blog1-title').textContent = config.blog1_title || defaultConfig.blog1_title;
+      document.getElementById('blog1-desc').textContent = config.blog1_desc || defaultConfig.blog1_desc;
+      document.getElementById('blog2-title').textContent = config.blog2_title || defaultConfig.blog2_title;
+      document.getElementById('blog2-desc').textContent = config.blog2_desc || defaultConfig.blog2_desc;
+      document.getElementById('blog3-title').textContent = config.blog3_title || defaultConfig.blog3_title;
+      document.getElementById('blog3-desc').textContent = config.blog3_desc || defaultConfig.blog3_desc;
+      
+      // Update text colors
+      const headings = document.querySelectorAll('h1, h2, h3, h4');
+      headings.forEach(el => {
+        if (!el.closest('.gradient-bg') && !el.closest('.gradient-bg-alt') && !el.closest('footer')) {
+          el.style.color = config.text_color || defaultConfig.text_color;
+        }
+      });
+      
+      const paragraphs = document.querySelectorAll('p');
+      paragraphs.forEach(el => {
+        if (!el.closest('.gradient-bg') && !el.closest('.gradient-bg-alt') && !el.closest('footer')) {
+          el.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+        }
+      });
+      
+      // Update fonts
+      document.getElementById('site-title').style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.getElementById('site-title').style.fontSize = `${fontSize * 1.5}px`;
+      
+      document.getElementById('hero-title').style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.getElementById('hero-title').style.fontSize = `${fontSize * 4.375}px`;
+      
+      document.getElementById('hero-subtitle').style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.getElementById('hero-subtitle').style.fontSize = `${fontSize * 1.5}px`;
+      
+      document.querySelectorAll('h2').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+        el.style.fontSize = `${fontSize * 3.125}px`;
+      });
+      
+      document.querySelectorAll('h3').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+        el.style.fontSize = `${fontSize * 1.5}px`;
+      });
+      
+      document.querySelectorAll('p').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+        el.style.fontSize = `${fontSize}px`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.config.secondary_text_color = value;
+                window.elementSdk.setConfig({ secondary_text_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            if (window.elementSdk) {
+              window.elementSdk.config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            if (window.elementSdk) {
+              window.elementSdk.config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["site_title", config.site_title || defaultConfig.site_title],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["hero_cta", config.hero_cta || defaultConfig.hero_cta],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_description", config.about_description || defaultConfig.about_description],
+        ["mission_text", config.mission_text || defaultConfig.mission_text],
+        ["vision_text", config.vision_text || defaultConfig.vision_text],
+        ["values_text", config.values_text || defaultConfig.values_text],
+        ["services_title", config.services_title || defaultConfig.services_title],
+        ["service1_title", config.service1_title || defaultConfig.service1_title],
+        ["service1_desc", config.service1_desc || defaultConfig.service1_desc],
+        ["service2_title", config.service2_title || defaultConfig.service2_title],
+        ["service2_desc", config.service2_desc || defaultConfig.service2_desc],
+        ["service3_title", config.service3_title || defaultConfig.service3_title],
+        ["service3_desc", config.service3_desc || defaultConfig.service3_desc],
+        ["contact_title", config.contact_title || defaultConfig.contact_title],
+        ["contact_subtitle", config.contact_subtitle || defaultConfig.contact_subtitle],
+        ["whatsapp_text", config.whatsapp_text || defaultConfig.whatsapp_text],
+        ["email_contact", config.email_contact || defaultConfig.email_contact],
+        ["location_text", config.location_text || defaultConfig.location_text],
+        ["blog_title", config.blog_title || defaultConfig.blog_title],
+        ["blog_subtitle", config.blog_subtitle || defaultConfig.blog_subtitle],
+        ["blog1_title", config.blog1_title || defaultConfig.blog1_title],
+        ["blog1_desc", config.blog1_desc || defaultConfig.blog1_desc],
+        ["blog2_title", config.blog2_title || defaultConfig.blog2_title],
+        ["blog2_desc", config.blog2_desc || defaultConfig.blog2_desc],
+        ["blog3_title", config.blog3_title || defaultConfig.blog3_title],
+        ["blog3_desc", config.blog3_desc || defaultConfig.blog3_desc]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a52c7a553d6f26',t:'MTc2MjQzODIyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
